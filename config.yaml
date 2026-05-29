@@ -1,0 +1,26 @@
+postgresql:
+  host: "localhost"
+  port: 5432
+  database: "user_db"
+  user: "postgres"
+  password: "postgres"
+  slot_name: "neo4j_sync_slot"
+  publication_name: "neo4j_sync_publication"
+  replication_output_plugin: "pgoutput"
+
+neo4j:
+  uri: "bolt://localhost:7687"
+  username: "neo4j"
+  password: "neo4j"
+  database: "neo4j"
+
+sync:
+  checkpoint_interval: 1000
+  checkpoint_file: "./checkpoint.json"
+  batch_size: 100
+  retry_attempts: 5
+  retry_delay_ms: 1000
+
+api:
+  port: 8080
+  dashboard_port: 3000
